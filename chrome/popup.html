@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 260px;
+      font-family: -apple-system, "SF Pro Text", Helvetica, Arial, sans-serif;
+      background: #111;
+      color: #f2f2f2;
+      margin: 0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 4px;
+    }
+    p {
+      font-size: 12px;
+      color: #aaa;
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid #2a2a2a;
+    }
+    label {
+      font-size: 13px;
+    }
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #444;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.15s;
+    }
+    input:checked + .slider {
+      background: #000;
+      outline: 1px solid #555;
+    }
+    input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+    .count {
+      font-size: 11px;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚫 Hate of AI Blocker</h1>
+  <p>Blacks out YouTube comments about AI, AI slop, and "human-made slop" call-outs.</p>
+  <div class="row">
+    <label for="toggle">Enabled</label>
+    <div class="switch">
+      <input type="checkbox" id="toggle" />
+      <span class="slider"></span>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+.hoab-blackbar {
+  position: relative;
+  background: #000 !important;
+  color: #000 !important;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  min-height: 1.2em;
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hoab-blackbar * {
+  visibility: hidden !important;
+}
+
+.hoab-blackbar::after {
+  content: "🚫 Hate of AI Blocker — comment hidden (click to reveal)";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  color: #ffffffaa;
+  font-size: 11px;
+  font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  visibility: visible !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hoab-blackbar.hoab-revealed {
+  background: transparent !important;
+}
+
+.hoab-blackbar.hoab-revealed * {
+  visibility: visible !important;
+}
+
+.hoab-blackbar.hoab-revealed::after {
+  content: none;
+}
